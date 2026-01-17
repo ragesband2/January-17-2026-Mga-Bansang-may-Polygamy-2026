@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mga Bansang may Polygamy 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: #2c3e50;
+            color: white;
+            border-radius: 10px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        h1:hover {
+            color: #3498db;
+            transform: scale(1.05);
+        }
+        
+        .intro {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .intro p {
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .intro p:hover {
+            color: #3498db;
+            transform: translateX(5px);
+        }
+        
+        .types-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .type-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 30%;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .type-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        
+        .type-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .type-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            filter: hue-rotate(0deg) saturate(100%);
+            animation: hue-saturation 4s infinite alternate;
+            transition: all 2s ease;
+        }
+        
+        .type-card:hover img {
+            filter: hue-rotate(180deg) saturate(150%);
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.8);
+        }
+        
+        @keyframes hue-saturation {
+            0% {
+                filter: hue-rotate(0deg) saturate(100%);
+            }
+            50% {
+                filter: hue-rotate(90deg) saturate(120%);
+            }
+            100% {
+                filter: hue-rotate(180deg) saturate(150%);
+            }
+        }
+        
+        .table-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #2c3e50;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        th:hover {
+            background-color: #3498db;
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .country-flag {
+            width: 40px;
+            height: 25px;
+            object-fit: cover;
+            margin-right: 10px;
+            filter: hue-rotate(0deg) saturate(100%);
+            transition: all 2s ease;
+        }
+        
+        tr:hover .country-flag {
+            filter: hue-rotate(180deg) saturate(150%);
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.8);
+        }
+        
+        .religion-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .religion-card {
+            background-color: #f9f9f9;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .religion-card:hover {
+            background-color: #e9f7fe;
+            transform: translateX(10px);
+        }
+        
+        .religion-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #2c3e50;
+            color: white;
+            border-radius: 10px;
+        }
+        
+        .voice-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #3498db;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-controls:hover {
+            background-color: #2980b9;
+            transform: scale(1.1);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #2ecc71;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 id="main-title">Mga Bansang may Polygamy 2026</h1>
+        <p>Isang pag-aaral tungkol sa polygamy sa buong mundo</p>
+    </header>
+    
+    <section class="intro">
+        <h2>Ano ang Polygamy?</h2>
+        <p class="speakable">Ang polygamy ay tumutukoy sa kasalan sa tatlo o higit pang tao. Sa kabilang banda, ang monogamy ay kasalan sa dalawang tao lamang. Bagamat ang monogamy ay karaniwan sa Europa at Amerika, ang polygamy ay karaniwan sa maraming bahagi ng Africa at Middle East, at nakikita rin sa ilang bahagi ng Southeast Asia. Ayon sa Pew Research noong 2020, "halos 2% lamang ng pandaigdigang populasyon ang nakatira sa mga sambahayang polygamous."</p>
+        <p class="speakable">Ang moralidad at halagang panlipunan ng polygamy ay malakas na pinagtatalunan. Ang mga Kanluranin na nagtataguyod ng polygamy sa relihiyosong kadahilanan (karaniwang mga Mormon mula sa maliliit na sekta) ay nananatili na ang mga sambahayan na may maraming nag-aambag na magulang ay maaaring lumikha ng mas mayaman at matatag na pamilya para sa kanilang mga anak. Gayunpaman, ang mga kalaban ay nangangatwiran na ang polygamy ay pagsasamantala at nakabatay sa maling paniniwala na ang mga babae ay likas na mas mababa ang halaga kaysa sa mga lalaki.</p>
+    </section>
+    
+    <section class="types-container">
+        <div class="type-card">
+            <h3>Polygyny</h3>
+            <img src="https://picsum.photos/seed/polygyny/300/150.jpg" alt="Polygyny">
+            <p class="speakable">Ang polygyny ay isang partikular na termino na ginagamit upang ilarawan ang isang kasalan na kinabibilangan ng isang asawang lalaki at hindi bababa sa dalawang asawang babae. Ito ay pangkalahatang pinakakaraniwan (at pinakamadalas na legal) na anyo ng polygamy.</p>
+        </div>
+        
+        <div class="type-card">
+            <h3>Polyandry</h3>
+            <img src="https://picsum.photos/seed/polyandry/300/150.jpg" alt="Polyandry">
+            <p class="speakable">Ang polyandry ay isang partikular na termino na ginagamit upang ilarawan ang mga kasalan sa pagitan ng isang asawang babae at hindi bababa sa dalawang asawang lalaki. Ito ay mas bihira kumpara sa polygyny.</p>
+        </div>
+        
+        <div class="type-card">
+            <h3>Polygynandry</h3>
+            <img src="https://picsum.photos/seed/polygynandry/300/150.jpg" alt="Polygynandry">
+            <p class="speakable">Ang group marriage ay isang pangkalahatang termino para sa mga kasalan na kinabibilangan ng maraming asawang lalaki pati na rin ang maraming asawang babae. Ito ay ang pinakabihira na anyo ng polygamy.</p>
+        </div>
+    </section>
+    
+    <section class="table-container">
+        <h2>Mga Bansang Kung Saan Legal ang Polygamy (2026 Data)</h2>
+        <table id="polygamy-table">
+            <thead>
+                <tr>
+                    <th>Bansa</th>
+                    <th>Rehiyon</th>
+                    <th>Uri ng Polygamy</th>
+                    <th>Legal na Status</th>
+                    <th>Mga Tala</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/afghanistan/40/25.jpg" alt="Flag" class="country-flag"> Afghanistan</td>
+                    <td>Asia</td>
+                    <td>Polygyny</td>
+                    <td>Legal para sa mga Muslim</td>
+                    <td>Kailangan ng pahintulot mula sa unang asawa</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/saudiarabia/40/25.jpg" alt="Flag" class="country-flag"> Saudi Arabia</td>
+                    <td>Middle East</td>
+                    <td>Polygyny</td>
+                    <td>Legal para sa mga Muslim</td>
+                    <td>Limitado sa apat na asawa</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/uae/40/25.jpg" alt="Flag" class="country-flag"> UAE</td>
+                    <td>Middle East</td>
+                    <td>Polygyny</td>
+                    <td>Legal para sa mga Muslim</td>
+                    <td>Kailangan ng korte na patunayan na kayang mag-support</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/qatar/40/25.jpg" alt="Flag" class="country-flag"> Qatar</td>
+                    <td>Middle East</td>
+                    <td>Polygyny</td>
+                    <td>Legal para sa mga Muslim</td>
+                    <td>Kailangan ng pahintulot mula sa unang asawa</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/nigeria/40/25.jpg" alt="Flag" class="country-flag"> Nigeria</td>
+                    <td>Africa</td>
+                    <td>Polygyny</td>
+                    <td>Legal sa ilang estado</td>
+                    <td>Legal sa 12 hilagang estado na may populasyong Muslim</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/southafrica/40/25.jpg" alt="Flag" class="country-flag"> South Africa</td>
+                    <td>Africa</td>
+                    <td>Polygyny</td>
+                    <td>Legal sa ilang kaso</td>
+                    <td>Legal sa ilang custom law para sa mga African</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/kenya/40/25.jpg" alt="Flag" class="country-flag"> Kenya</td>
+                    <td>Africa</td>
+                    <td>Polygyny</td>
+                    <td>Legal</td>
+                    <td>Legal noong 2014 na Marriage Act</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/tanzania/40/25.jpg" alt="Flag" class="country-flag"> Tanzania</td>
+                    <td>Africa</td>
+                    <td>Polygyny</td>
+                    <td>Legal</td>
+                    <td>Legal sa ilang custom law</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/uganda/40/25.jpg" alt="Flag" class="country-flag"> Uganda</td>
+                    <td>Africa</td>
+                    <td>Polygyny</td>
+                    <td>Legal</td>
+                    <td>Legal sa ilang custom law</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/india/40/25.jpg" alt="Flag" class="country-flag"> India</td>
+                    <td>Asia</td>
+                    <td>Polygyny</td>
+                    <td>Legal para sa mga Muslim</td>
+                    <td>Illegal para sa mga Hindu, Christian, at iba</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/malaysia/40/25.jpg" alt="Flag" class="country-flag"> Malaysia</td>
+                    <td>Asia</td>
+                    <td>Polygyny</td>
+                    <td>Legal para sa mga Muslim</td>
+                    <td>Kailangan ng pahintulot mula sa religious court</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/indonesia/40/25.jpg" alt="Flag" class="country-flag"> Indonesia</td>
+                    <td>Asia</td>
+                    <td>Polygyny</td>
+                    <td>Legal sa ilang lugar</td>
+                    <td>Legal sa Bali, Papua, at West Papua</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/pakistan/40/25.jpg" alt="Flag" class="country-flag"> Pakistan</td>
+                    <td>Asia</td>
+                    <td>Polygyny</td>
+                    <td>Legal para sa mga Muslim</td>
+                    <td>Kailangan ng pahintulot mula sa Arbitration Council</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/bangladesh/40/25.jpg" alt="Flag" class="country-flag"> Bangladesh</td>
+                    <td>Asia</td>
+                    <td>Polygyny</td>
+                    <td>Legal para sa mga Muslim</td>
+                    <td>Kailangan ng pahintulot mula sa unang asawa</td>
+                </tr>
+                <tr>
+                    <td><img src="https://picsum.photos/seed/iran/40/25.jpg" alt="Flag" class="country-flag"> Iran</td>
+                    <td>Middle East</td>
+                    <td>Polygyny</td>
+                    <td>Legal para sa mga Muslim</td>
+                    <td>Kailangan ng pahintulot mula sa korte</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+    
+    <section class="religion-section">
+        <h2>Mga Pananaw ng Relihiyon sa Polygamy</h2>
+        
+        <div class="religion-card">
+            <h3>Buddhism</h3>
+            <p class="speakable">Ang mga Buddhist ay itinuturing ang kasalan bilang isang sekular na bagay kaysa isang sakramento. Kaya't ang bawat bansang Buddhist ay may sariling paninindigan sa polygamy. Halimbawa, ang Thailand ay legal na kinikilala ang polygamy noong 1955, habang ang Myanmar ay ipinagbawal ang polygyny noong 2015.</p>
+        </div>
+        
+        <div class="religion-card">
+            <h3>Christianity</h3>
+            <p class="speakable">Sa Kristiyanismo, ang Roman Catholic Church ay kinukondena ang polygamy, tulad ng karamihan sa mga protestanteng simbahan. Gayunpaman, ang Lutheran Church ay tumatanggap sa ilang mga polygamist, at ang Anglican Communion ay nagpasya noong 1988 na ang polygamy ay pinapayagan sa ilang circumstansya.</p>
+        </div>
+        
+        <div class="religion-card">
+            <h3>Mormons</h3>
+            <p class="speakable">Ang subsect na ito ng Kristiyanismo ay kilala sa hisayon nitong hindi karaniwang paninindigan sa polygamy. Sa Estados Unidos, ang Utah-based Church of Jesus Christ of Latter-day Saints Mormons ay nagpraktis ng polygamy, na tinawag nilang "plural marriage," mula 1847 hanggang 1890. Ang pamahalaan ng U.S. ay ginawang illegal ang polygamy noong 1862, bilang tugon sa LDS Church.</p>
+        </div>
+        
+        <div class="religion-card">
+            <h3>Hinduism</h3>
+            <p class="speakable">Ang Hindu law ay nagpapahintulot sa polygamy sa ilang circumstansya, at ang aplikasyon ay nag-iiba mula sa isang bansang Hindu hanggang sa isa. Halimbawa, ang tradisyonal na Hindu law ay nagpapahintulot sa polygamy kung ang unang asawa ay hindi mabuntis. Bukod pa rito, ang Balinese Hinduism ay nagpapahintulot sa sanctioned at unrestricted na polygamy.</p>
+        </div>
+        
+        <div class="religion-card">
+            <h3>Islam</h3>
+            <p class="speakable">Ang Islam ay ang tanging pangunahing relihiyon na ang mga sagradong teksto ay maaaring suportahan ang polygamy. Ang Verse 3 ng Surah 4 An-Nisa (Women) ay nagdedeklara na ang isang lalaki ay maaaring magpakasal hanggang sa apat na babae sa ilang partikular (at pinagtatalunan) na circumstansya. Sa pagmamasid sa tekstong ito, maraming bansang Muslim ang nagpapahintulot sa isang lalaki na magkaroon ng hanggang sa apat na asawa.</p>
+        </div>
+        
+        <div class="religion-card">
+            <h3>Judaism</h3>
+            <p class="speakable">Maraming prominenteng lider na Jewish, kabilang si Abraham, David, at Jacob, ay inilarawan sa Torah na mayroong polygamous na kasalan. Gayunpaman, tulad ng lahat maliban sa ilang kontemporaryong Kristiyano (na ang Old Testament ay katulad ng Torah), ang mga modernong Judio ay tumanggi sa praktis na ito.</p>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <p>© 2026 Polygamy World Review</p>
+        <p>Impormasyon mula sa Pew Research Center, World Population Review, at iba pang mapagkukunan</p>
+    </footer>
+    
+    <div class="voice-controls" id="voice-toggle">
+        🔊 I-on/Turn Off Voice
+    </div>
+    
+    <div class="notification" id="notification">
+        Voice activated! Click on any text to hear it.
+    </div>
+    
+    <script>
+        // Text-to-speech functionality
+        let voiceEnabled = true;
+        let voices = [];
+        let currentVoiceIndex = 0;
+        
+        // Get available voices
+        function loadVoices() {
+            voices = window.speechSynthesis.getVoices();
+            // Try to find Filipino/Tagalog voices, otherwise use English
+            const tagalogVoices = voices.filter(voice => voice.lang.includes('tl') || voice.lang.includes('fil'));
+            if (tagalogVoices.length > 0) {
+                voices = tagalogVoices;
+            }
+        }
+        
+        // Load voices when they're ready
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+        loadVoices();
+        
+        // Toggle voice on/off
+        document.getElementById('voice-toggle').addEventListener('click', function() {
+            voiceEnabled = !voiceEnabled;
+            if (voiceEnabled) {
+                showNotification('Voice activated! Click on any text to hear it.');
+            } else {
+                showNotification('Voice deactivated.');
+                window.speechSynthesis.cancel();
+            }
+        });
+        
+        // Show notification
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Speak text
+        function speakText(text) {
+            if (!voiceEnabled || voices.length === 0) return;
+            
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+            
+            // Create utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Alternate between male and female voices
+            utterance.voice = voices[currentVoiceIndex % voices.length];
+            currentVoiceIndex++;
+            
+            // Set speech properties
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            // Speak
+            window.speechSynthesis.speak(utterance);
+        }
+        
+        // Add click event to all speakable elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click event to all elements with speakable class
+            const speakableElements = document.querySelectorAll('.speakable');
+            speakableElements.forEach(element => {
+                element.addEventListener('click', function() {
+                    speakText(this.textContent);
+                });
+            });
+            
+            // Add click event to all headers
+            const headers = document.querySelectorAll('h1, h2, h3');
+            headers.forEach(header => {
+                header.addEventListener('click', function() {
+                    speakText(this.textContent);
+                });
+            });
+            
+            // Add click event to table cells
+            const tableCells = document.querySelectorAll('td, th');
+            tableCells.forEach(cell => {
+                cell.addEventListener('click', function() {
+                    speakText(this.textContent);
+                });
+            });
+            
+            // Show initial notification
+            showNotification('Voice activated! Click on any text to hear it.');
+        });
+        
+        // Add hover effect to images
+        const images = document.querySelectorAll('img');
+        images.forEach(img => {
+            img.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            img.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+        
+        // Sort table functionality
+        const table = document.getElementById('polygamy-table');
+        const headers = table.querySelectorAll('th');
+        
+        headers.forEach((header, index) => {
+            header.addEventListener('click', () => {
+                sortTable(index);
+            });
+        });
+        
+        function sortTable(columnIndex) {
+            const tbody = table.querySelector('tbody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            
+            // Determine sort direction
+            const isAscending = table.dataset.sortDirection !== 'asc';
+            table.dataset.sortDirection = isAscending ? 'asc' : 'desc';
+            
+            // Sort rows
+            rows.sort((a, b) => {
+                const aValue = a.cells[columnIndex].textContent.trim();
+                const bValue = b.cells[columnIndex].textContent.trim();
+                
+                if (isAscending) {
+                    return aValue.localeCompare(bValue);
+                } else {
+                    return bValue.localeCompare(aValue);
+                }
+            });
+            
+            // Re-append sorted rows
+            rows.forEach(row => tbody.appendChild(row));
+        }
+    </script>
+</body>
+</html>
